@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Curriculum Vitae — Baddam Vishwa Teja Reddy</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0b0b0a;
+            --muted: #555249;
+            --line: #0b0b0a29;
+            --paper: #f6f3eb;
+            --accent: #b8f23a;
+        }
+
+        @page {
+            size: A4;
+            margin: 12mm 14mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #141412;
+            color: var(--ink);
+            font: 400 11.5px/1.52 'IBM Plex Mono', ui-monospace, monospace;
+            padding: 28px 16px;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px solid #0b0b0a44;
+        }
+
+        a:hover {
+            border-bottom-color: var(--ink);
+        }
+
+        .sheet {
+            max-width: 794px;
+            margin: 0 auto;
+            background: var(--paper);
+            padding: 34px 38px 32px;
+            border: 1px solid #0b0b0a;
+        }
+
+        .bar {
+            max-width: 794px;
+            margin: 0 auto 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ece7da;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .bar a,
+        .bar button {
+            color: #0b0b0a;
+            background: var(--accent);
+            border: 0;
+            padding: 8px 14px;
+            font: inherit;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .bar .back {
+            background: transparent;
+            color: #ece7da;
+            border: 1px solid #ece7da55;
+        }
+
+        header {
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            align-items: end;
+        }
+
+        .kicker {
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            font-family: 'Anton', Impact, sans-serif;
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: 38px;
+            line-height: 0.94;
+            letter-spacing: -0.01em;
+        }
+
+        .role {
+            font-family: 'Instrument Serif', Georgia, serif;
+            font-style: italic;
+            font-size: 17px;
+            margin-top: 6px;
+        }
+
+        .meta {
+            text-align: right;
+            font-size: 10.5px;
+            line-height: 1.65;
+        }
+
+        h2 {
+            font-family: 'Anton', Impact, sans-serif;
+            font-weight: 400;
+            text-transform: uppercase;
+            font-size: 15px;
+            letter-spacing: 0.08em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 4px;
+            margin-bottom: 10px;
+        }
+
+        .block {
+            margin-bottom: 16px;
+        }
+
+        .item {
+            margin-bottom: 11px;
+            padding-bottom: 9px;
+            border-bottom: 1px dashed var(--line);
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+        }
+
+        .title {
+            font-weight: 500;
+            font-size: 12px;
+        }
+
+        .tag {
+            font-size: 9.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .sub {
+            font-size: 10.5px;
+            color: var(--muted);
+            margin-top: 2px;
+        }
+
+        .desc {
+            font-size: 11px;
+            margin-top: 4px;
+            color: #1f1e1b;
+        }
+
+        ul {
+            margin: 4px 0 0 16px;
+            font-size: 10.5px;
+            color: #1f1e1b;
+        }
+
+        li {
+            margin-bottom: 2px;
+        }
+
+        .tech {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .skills-list span {
+            border: 1px solid #0b0b0a55;
+            padding: 3px 7px;
+            font-size: 10px;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                padding: 0;
+            }
+
+            .bar {
+                display: none;
+            }
+
+            .sheet {
+                max-width: none;
+                width: 100%;
+                border: 0;
+                padding: 0;
+                background: #fff;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bar">
+        <a class="back" href="index.html">← Back to Portfolio</a>
+        <button type="button" onclick="window.print()">Print / Save CV PDF</button>
+    </div>
+
+    <main class="sheet">
+        <header>
+            <div>
+                <p class="kicker">Curriculum Vitae</p>
+                <h1>Baddam Vishwa<br>Teja Reddy</h1>
+                <p class="role">B.Tech Artificial Intelligence Student · Software Developer · Student Entrepreneur</p>
+            </div>
+            <div class="meta">
+                <div><a href="mailto:baddamvishwa2008@gmail.com">baddamvishwa2008@gmail.com</a></div>
+                <div><a href="https://github.com/vishwa-2008">github.com/vishwa-2008</a></div>
+                <div><a href="https://www.linkedin.com/in/baddam-vishwa-teja-reddy-1918b9385">linkedin.com/in/baddam-vishwa-teja-reddy</a></div>
+                <div><a href="https://zenvego.in">zenvego.in</a></div>
+            </div>
+        </header>
+
+        <section class="block">
+            <h2>Profile</h2>
+            <p class="desc">
+                I build technology around real-world problems. I'm Baddam Vishwa Teja Reddy, an Artificial Intelligence
+                student interested in software development, intelligent systems and building practical technology
+                products. I work on independent projects, explore emerging technologies and develop ideas into
+                real-world applications.
+            </p>
+        </section>
+
+        <section class="block two-col">
+            <div>
+                <h2>Education</h2>
+                <div class="item">
+                    <div class="top">
+                        <span class="title">Kalasalingam University</span>
+                        <span class="tag">2025 – 2029</span>
+                    </div>
+                    <div class="sub">B.Tech – Artificial Intelligence</div>
+                </div>
+            </div>
+
+            <div>
+                <h2>Technical Skills</h2>
+                <div class="skills-list">
+                    <span>Java</span>
+                    <span>Python</span>
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>Supabase</span>
+                    <span>Git</span>
+                    <span>GitHub</span>
+                    <span>ESP32</span>
+                    <span>IoT</span>
+                    <span>Vibe coding</span>
+                    <span>Prompt Engineering</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="block">
+            <h2>Experience &amp; Roles</h2>
+            <div class="item">
+                <div class="top">
+                    <span class="title">ZENVEGO — Founder</span>
+                    <span class="tag">Present</span>
+                </div>
+                <p class="desc">Building an integrated urban agriculture and hyperlocal fresh produce marketplace
+                    connecting local growers and terrace gardeners with nearby buyers (<a href="https://zenvego.in">zenvego.in</a>).</p>
+            </div>
+            <div class="item">
+                <div class="top">
+                    <span class="title">Tech2adavance — Advisor</span>
+                    <span class="tag">Present</span>
+                </div>
+            </div>
+            <div class="item">
+                <div class="top">
+                    <span class="title">CodeAlpha — Full Stack Development Intern</span>
+                    <span class="tag">Selected · 10 Dec 2026 – 10 Jan 2027</span>
+                </div>
+                <p class="desc">Selected for the Full Stack Development virtual internship (upcoming; not completed).</p>
+            </div>
+        </section>
+
+        <section class="block">
+            <h2>Projects</h2>
+
+            <div class="item">
+                <div class="top">
+                    <span class="title">SmartLabSystem</span>
+                    <span class="tag">Under development</span>
+                </div>
+                <p class="desc">Fingerprint-based laboratory equipment management system for tracking equipment issues and returns.</p>
+                <ul>
+                    <li>ESP32 hardware integration with fingerprint identification</li>
+                    <li>Full-stack web application and PostgreSQL database via Supabase</li>
+                </ul>
+                <p class="tech">Stack: Next.js, React, TypeScript, Express, Supabase, PostgreSQL, ESP32 ·
+                    <a href="https://github.com/vishwa-2008/SmartLabSystem">github.com/vishwa-2008/SmartLabSystem</a></p>
+            </div>
+
+            <div class="item">
+                <div class="top">
+                    <span class="title">ZENVEGO</span>
+                    <span class="tag">Under development</span>
+                </div>
+                <p class="desc">Hyperlocal fresh produce marketplace and urban agriculture platform.</p>
+                <ul>
+                    <li>Grower, customer and delivery workflows with Leaflet mapping</li>
+                    <li>Frontend prototype and Express + Supabase backend</li>
+                </ul>
+                <p class="tech">Stack: React, TypeScript, Vite, Express, Supabase, Leaflet ·
+                    <a href="https://zenvego.in">zenvego.in</a> ·
+                    <a href="https://vishwa-2008.github.io/Zenvego/">Prototype</a> ·
+                    <a href="https://github.com/vishwa-2008/zenvego-frontend">github.com/vishwa-2008/zenvego-frontend</a></p>
+            </div>
+
+            <div class="item">
+                <div class="top">
+                    <span class="title">NAGAR360</span>
+                    <span class="tag">Under development</span>
+                </div>
+                <p class="desc">Civic problem reporting and analysis platform built for the Telangana Innovation Startup Challenge 2026.</p>
+            </div>
+
+            <div class="item">
+                <div class="top">
+                    <span class="title">AI Robot Prototype</span>
+                    <span class="tag">Experimental</span>
+                </div>
+                <p class="desc">Experimental AI robot prototype exploring hardware-software integration and intelligent interaction.</p>
+                <p class="tech"><a href="https://github.com/vishwa-2008/AI-Robot-Prototype">github.com/vishwa-2008/AI-Robot-Prototype</a></p>
+            </div>
+
+            <div class="item">
+                <div class="top">
+                    <span class="title">VIAS / SHIAS</span>
+                    <span class="tag">Under development</span>
+                </div>
+                <p class="desc">Portable voice assistant with Windows integration and offline functionality.</p>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
+
