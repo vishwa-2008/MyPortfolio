@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
         rel="stylesheet">
     <style>
         :root {
@@ -22,7 +22,7 @@
 
         @page {
             size: A4;
-            margin: 12mm 14mm;
+            margin: 0;
         }
 
         * {
@@ -34,8 +34,8 @@
         body {
             background: #141412;
             color: var(--ink);
-            font: 400 11.5px/1.5 'IBM Plex Mono', ui-monospace, monospace;
-            padding: 28px 16px;
+            font: 400 8.2pt/1.42 'IBM Plex Mono', ui-monospace, monospace;
+            padding: 24px 16px 36px;
         }
 
         a {
@@ -48,16 +48,9 @@
             border-bottom-color: var(--ink);
         }
 
-        .sheet {
-            max-width: 794px;
-            margin: 0 auto;
-            background: var(--paper);
-            padding: 34px 38px 30px;
-            border: 1px solid #0b0b0a;
-        }
-
         .bar {
-            max-width: 794px;
+            width: 210mm;
+            max-width: 100%;
             margin: 0 auto 14px;
             display: flex;
             justify-content: space-between;
@@ -87,12 +80,24 @@
             border: 1px solid #ece7da55;
         }
 
+        .sheet {
+            width: 210mm;
+            height: 297mm;
+            max-width: 100%;
+            margin: 0 auto;
+            background: var(--paper);
+            padding: 9mm 13mm 9mm;
+            border: 1px solid #0b0b0a;
+            display: flex;
+            flex-direction: column;
+        }
+
         header {
             border-bottom: 2px solid var(--ink);
-            padding-bottom: 14px;
-            margin-bottom: 16px;
+            padding-bottom: 9px;
+            margin-bottom: 10px;
             display: grid;
-            grid-template-columns: 1fr auto;
+            grid-template-columns: 1.25fr 1fr;
             gap: 16px;
             align-items: end;
         }
@@ -101,110 +106,186 @@
             font-family: 'Anton', Impact, sans-serif;
             font-weight: 400;
             text-transform: uppercase;
-            font-size: 40px;
+            font-size: 29pt;
             line-height: 0.94;
             letter-spacing: -0.01em;
+            color: var(--ink);
         }
 
         .role {
             font-family: 'Instrument Serif', Georgia, serif;
             font-style: italic;
-            font-size: 18px;
-            margin-top: 6px;
+            font-size: 12.6pt;
+            line-height: 1.18;
+            margin-top: 4px;
             color: var(--ink);
         }
 
         .meta {
             text-align: right;
-            font-size: 10.5px;
-            line-height: 1.65;
+            font-size: 7.4pt;
+            line-height: 1.56;
+            color: var(--ink);
         }
 
         .summary {
-            margin-bottom: 16px;
-            padding-bottom: 14px;
+            margin-bottom: 9px;
+            padding-bottom: 7px;
             border-bottom: 1px solid var(--line);
-            font-size: 11.5px;
+            font-size: 7.85pt;
+            line-height: 1.44;
             color: #1f1e1b;
         }
 
         .grid {
+            flex: 1;
             display: grid;
-            grid-template-columns: 1.45fr 0.85fr;
-            gap: 24px;
+            grid-template-columns: 1.42fr 0.98fr;
+            gap: 18px;
+            align-content: start;
+            padding-bottom: 12px;
         }
 
         h2 {
             font-family: 'Anton', Impact, sans-serif;
             font-weight: 400;
             text-transform: uppercase;
-            font-size: 15px;
-            letter-spacing: 0.08em;
-            border-bottom: 1px solid var(--ink);
-            padding-bottom: 4px;
-            margin-bottom: 10px;
+            font-size: 11.2pt;
+            letter-spacing: 0.07em;
+            border-bottom: 1.5px solid var(--ink);
+            padding-bottom: 2.5px;
+            margin-bottom: 5.5px;
+            color: var(--ink);
         }
 
         .block {
-            margin-bottom: 16px;
+            margin-bottom: 8px;
+        }
+
+        .block:last-child {
+            margin-bottom: 0;
         }
 
         .item {
-            margin-bottom: 11px;
+            margin-bottom: 9px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed var(--line);
         }
 
         .item:last-child {
             margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .item.compact {
+            margin-bottom: 4.5px;
+            padding-bottom: 4px;
         }
 
         .top {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: 10px;
+            gap: 8px;
         }
 
         .title {
-            font-weight: 500;
-            font-size: 12px;
+            font-weight: 600;
+            font-size: 8.3pt;
+            color: var(--ink);
         }
 
         .tag {
-            font-size: 9.5px;
+            font-size: 6.3pt;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             color: var(--muted);
             white-space: nowrap;
         }
 
         .sub {
-            font-size: 10.5px;
+            font-size: 7.2pt;
             color: var(--muted);
             margin-top: 1px;
         }
 
         .desc {
-            font-size: 11px;
-            margin-top: 3px;
+            font-size: 7.45pt;
+            line-height: 1.38;
+            margin-top: 2px;
             color: #1f1e1b;
         }
 
+        ul {
+            margin: 2.5px 0 0 13px;
+            font-size: 7.3pt;
+            line-height: 1.37;
+            color: #1f1e1b;
+        }
+
+        li {
+            margin-bottom: 1.5px;
+        }
+
+        li:last-child {
+            margin-bottom: 0;
+        }
+
         .tech {
-            font-size: 10px;
+            font-size: 6.85pt;
             color: var(--muted);
-            margin-top: 3px;
+            margin-top: 2.5px;
+            line-height: 1.38;
+        }
+
+        .skill-group {
+            margin-bottom: 4.5px;
+        }
+
+        .skill-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .skill-label {
+            font-size: 6.2pt;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: 2px;
         }
 
         .skills-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 5px;
+            gap: 2.5px;
         }
 
         .skills-list span {
             border: 1px solid #0b0b0a55;
-            padding: 3px 7px;
-            font-size: 10px;
+            padding: 1px 4.5px;
+            font-size: 6.65pt;
+            line-height: 1.25;
+        }
+
+        .lang-line {
+            font-size: 7.45pt;
+            color: var(--ink);
+            margin-top: 2px;
+            padding-bottom: 4px;
+        }
+
+        footer {
+            margin-top: auto;
+            padding-top: 7px;
+            border-top: 1px solid var(--ink);
+            display: flex;
+            justify-content: space-between;
+            font-size: 6.6pt;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
         }
 
         @media print {
@@ -218,11 +299,31 @@
             }
 
             .sheet {
-                max-width: none;
-                width: 100%;
+                width: 210mm;
+                height: 297mm;
                 border: 0;
-                padding: 0;
                 background: #fff;
+                margin: 0;
+            }
+        }
+
+        @media screen and (max-width: 780px) {
+            body {
+                padding: 12px 8px 24px;
+            }
+
+            .sheet {
+                height: auto;
+                padding: 20px 18px;
+            }
+
+            header,
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .meta {
+                text-align: left;
             }
         }
     </style>
@@ -241,7 +342,7 @@
                 <p class="role">Computer Science (AI) Undergraduate · Full-Stack Developer · Founder, Zenvego</p>
             </div>
             <div class="meta">
-                <div>Karimnagar, Telangana | +91 86882 52781</div>
+                <div>Karimnagar, Telangana · +91 86882 52781</div>
                 <div><a href="mailto:baddamvishwa445@gmail.com">baddamvishwa445@gmail.com</a></div>
                 <div><a href="https://github.com/vishwa-2008">github.com/vishwa-2008</a></div>
                 <div><a href="https://www.linkedin.com/in/baddam-vishwa-teja-reddy-1918b9385">linkedin.com/in/baddam-vishwa-teja-reddy</a></div>
@@ -250,9 +351,9 @@
         </header>
 
         <section class="summary">
-            Second-year B.Tech student who builds web applications and connects them to hardware. Founder of Zenvego,
-            a hyperlocal produce marketplace. Project work includes an ESP32 fingerprint system for lab equipment
-            and an interactive D3.js data story. Seeking software development internships.
+            Second-year B.Tech (Computer Science — Artificial Intelligence) student who builds full-stack web applications and connects them to ESP32 hardware.
+            Founder of Zenvego, a hyperlocal fresh-produce marketplace. Recent work includes a fingerprint-based lab equipment tracker, a civic-tech concept,
+            and an interactive D3.js Olympics data story. Seeking software development internships.
         </section>
 
         <div class="grid">
@@ -263,33 +364,44 @@
                     <div class="item">
                         <div class="top">
                             <span class="title">SmartLabSystem</span>
-                            <span class="tag">Under development</span>
+                            <span class="tag">In development</span>
                         </div>
-                        <p class="desc">Team of four, in development. An ESP32 fingerprint reader identifies students over Wi-Fi, while a REST API handles equipment issue and return.</p>
-                        <p class="desc">Role-based portals for the HOD and lab in-charge; database row locks prevent the same item from being issued twice.</p>
-                        <p class="tech">Next.js · React · TypeScript · Express · Supabase · PostgreSQL · ESP32 ·
+                        <p class="desc">Team of four. Fingerprint-based lab equipment management system connecting ESP32 hardware to a full-stack web platform.</p>
+                        <ul>
+                            <li>ESP32 reader identifies students over Wi-Fi and communicates with a REST API for issue and return.</li>
+                            <li>Role-based portals for HOD and lab in-charge; PostgreSQL row locks prevent double-issuing items.</li>
+                        </ul>
+                        <p class="tech">Next.js · React · TypeScript · Express · Supabase · PostgreSQL · ESP32<br>
                             <a href="https://github.com/vishwa-2008/SmartLabSystem">github.com/vishwa-2008/SmartLabSystem</a></p>
                     </div>
 
                     <div class="item">
                         <div class="top">
                             <span class="title">ZENVEGO</span>
-                            <span class="tag">Under development</span>
+                            <span class="tag">In development</span>
                         </div>
-                        <p class="desc">A hyperlocal fresh-produce marketplace connecting terrace gardeners, small farmers and home producers with nearby buyers.</p>
-                        <p class="desc">Building React and TypeScript views for customers, growers and delivery partners, with Google sign-in, map-based tracking and QR-code handover.</p>
-                        <p class="tech">React · TypeScript · Vite · Express · Supabase · Leaflet ·
+                        <p class="desc">Hyperlocal fresh-produce marketplace connecting terrace gardeners, small farmers, and home producers with nearby buyers.</p>
+                        <ul>
+                            <li>Dedicated customer, grower, and delivery-partner workflows with Google sign-in.</li>
+                            <li>Leaflet map tracking, QR-code handover verification, and a four-phase launch plan.</li>
+                        </ul>
+                        <p class="tech">React · TypeScript · Vite · Express · Supabase · Leaflet<br>
                             <a href="https://zenvego.in">zenvego.in</a> ·
                             <a href="https://vishwa-2008.github.io/Zenvego/">Prototype</a> ·
-                            <a href="https://github.com/vishwa-2008/zenvego-frontend">GitHub</a></p>
+                            <a href="https://github.com/vishwa-2008/zenvego-frontend">github.com/vishwa-2008/zenvego-frontend</a></p>
                     </div>
 
                     <div class="item">
                         <div class="top">
                             <span class="title">NAGAR360</span>
-                            <span class="tag">Under development</span>
+                            <span class="tag">Concept</span>
                         </div>
-                        <p class="desc">A proposed civic platform for the Telangana Innovation Startup Challenge 2026, where citizens report road, drainage and garbage problems with photos and officials see issues ranked by severity.</p>
+                        <p class="desc">Civic reporting concept for the Telangana Innovation Startup Challenge 2026.</p>
+                        <ul>
+                            <li>Photo-based citizen reports for road, drainage, and garbage problems with location tagging.</li>
+                            <li>Official dashboard view with issues ranked by severity for faster triage.</li>
+                        </ul>
+                        <p class="tech">TISC 2026 · Civic-tech · Smart-city</p>
                     </div>
 
                     <div class="item">
@@ -297,8 +409,12 @@
                             <span class="title">Tokyo 2020 Olympic Data Story</span>
                             <span class="tag">Course project</span>
                         </div>
-                        <p class="desc">A single-page D3.js story using bar, donut, scatter, heatmap and treemap charts built from CSV data.</p>
-                        <p class="tech">D3.js · JavaScript · SVG · Country selection · Sorting · Filtering · Tooltips · Zoom</p>
+                        <p class="desc">Single-page D3.js narrative built directly from CSV data with linked visual exploration.</p>
+                        <ul>
+                            <li>Bar, donut, scatter, heatmap, and treemap views synced via country selection.</li>
+                            <li>Interactive sorting, filtering, hover tooltips, and zoom in pure SVG.</li>
+                        </ul>
+                        <p class="tech">D3.js · JavaScript · SVG · CSV</p>
                     </div>
 
                     <div class="item">
@@ -306,7 +422,8 @@
                             <span class="title">Project SHIELD</span>
                             <span class="tag">Concept</span>
                         </div>
-                        <p class="desc">AI-based industrial risk management with real-time anomaly detection, four-tier weighted risk scoring and rule-based automated responses.</p>
+                        <p class="desc">AI-based industrial risk management concept featuring real-time anomaly detection, four-tier weighted risk scoring, and rule-based automated responses.</p>
+                        <p class="tech">AI systems · Risk analysis · Automation</p>
                     </div>
                 </div>
             </div>
@@ -316,81 +433,120 @@
                     <h2>Education</h2>
                     <div class="item">
                         <div class="title">Kalasalingam Academy of Research and Education</div>
-                        <div class="sub">B.Tech, Computer Science and Engineering (Artificial Intelligence), second year</div>
-                        <div class="sub">2025 – 2029</div>
+                        <div class="sub">B.Tech, Computer Science &amp; Engineering (AI)</div>
+                        <div class="sub">2025 – 2029 · Second Year Undergraduate</div>
+                        <p class="desc">Focus: full-stack web dev, databases, data visualization, embedded IoT, and applied AI.</p>
                     </div>
                 </div>
 
                 <div class="block">
                     <h2>Experience</h2>
-                    <div class="item">
+                    <div class="item compact">
                         <div class="top">
                             <span class="title">ZENVEGO</span>
-                            <span class="tag">Founder · 2024–Present</span>
+                            <span class="tag">2024 – Present</span>
                         </div>
+                        <div class="sub">Founder</div>
+                        <p class="desc">Product direction, multi-role web flows, and local rollout planning.</p>
                     </div>
-                    <div class="item">
+                    <div class="item compact">
+                        <div class="top">
+                            <span class="title">CodeAlpha</span>
+                            <span class="tag">Dec 2026 – Jan 2027</span>
+                        </div>
+                        <div class="sub">Full Stack Development Intern (Virtual, Selected)</div>
+                        <p class="desc">One-month remote internship in full-stack web development.</p>
+                    </div>
+                    <div class="item compact">
                         <div class="top">
                             <span class="title">Tech2adavance</span>
-                            <span class="tag">Advisor · Nov 2025</span>
+                            <span class="tag">Nov 2025</span>
                         </div>
-                    </div>
-                    <div class="item">
-                        <div class="title">CodeAlpha</div>
-                        <div class="sub">Full Stack Development Intern — Virtual internship</div>
-                        <div class="sub">December 2026 – January 2027</div>
+                        <div class="sub">Advisor</div>
                     </div>
                 </div>
 
                 <div class="block">
                     <h2>Technical Skills</h2>
-                    <div class="skills-list">
-                        <span>Python</span>
-                        <span>Java</span>
-                        <span>JavaScript</span>
-                        <span>TypeScript</span>
-                        <span>SQL</span>
-                        <span>Arduino C++</span>
-                        <span>React</span>
-                        <span>Next.js</span>
-                        <span>Node.js</span>
-                        <span>Express</span>
-                        <span>Tailwind CSS</span>
-                        <span>D3.js</span>
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>PostgreSQL</span>
-                        <span>Supabase</span>
-                        <span>Firebase</span>
-                        <span>REST APIs</span>
-                        <span>WebSockets</span>
-                        <span>Git</span>
-                        <span>GitHub</span>
-                        <span>ESP32</span>
-                        <span>Fingerprint sensors</span>
-                        <span>IoT</span>
+
+                    <div class="skill-group">
+                        <div class="skill-label">Languages</div>
+                        <div class="skills-list">
+                            <span>Python</span>
+                            <span>Java</span>
+                            <span>JavaScript</span>
+                            <span>TypeScript</span>
+                            <span>SQL</span>
+                            <span>Arduino C++</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="skill-label">Web &amp; Frontend</div>
+                        <div class="skills-list">
+                            <span>React</span>
+                            <span>Next.js</span>
+                            <span>Vite</span>
+                            <span>Tailwind CSS</span>
+                            <span>D3.js</span>
+                            <span>HTML</span>
+                            <span>CSS</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="skill-label">Backend &amp; Data</div>
+                        <div class="skills-list">
+                            <span>Node.js</span>
+                            <span>Express</span>
+                            <span>PostgreSQL</span>
+                            <span>Supabase</span>
+                            <span>Firebase</span>
+                            <span>REST APIs</span>
+                            <span>WebSockets</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group">
+                        <div class="skill-label">Hardware &amp; Tools</div>
+                        <div class="skills-list">
+                            <span>ESP32</span>
+                            <span>Fingerprint sensors</span>
+                            <span>IoT</span>
+                            <span>Git</span>
+                            <span>GitHub</span>
+                            <span>Leaflet</span>
+                        </div>
                     </div>
                 </div>
 
                 <div class="block">
                     <h2>Leadership &amp; Activities</h2>
-                    <div class="item">
+                    <div class="item compact">
                         <div class="title">Web Developer — IEEE SMC Club, KARE</div>
-                        <div class="sub">Building a shared platform for member discussion, recruitment and hackathon registration.</div>
+                        <p class="desc">Building a shared platform for member discussion, recruitment, and hackathon registration.</p>
                     </div>
-                    <div class="item">
+                    <div class="item compact">
                         <div class="title">AI Team Lead — Project CONNECT</div>
-                        <div class="sub">Planning the AI mentor for a student collaboration platform.</div>
+                        <p class="desc">Planning the AI mentor for a student collaboration platform.</p>
                     </div>
-                    <div class="item">
-                        <div class="sub">Active participant in hackathons and innovation events.</div>
-                        <div class="sub">English · Hindi · Telugu</div>
+                    <div class="item compact">
+                        <p class="desc">Active participant in hackathons and innovation challenges (including TISC 2026).</p>
                     </div>
+                </div>
+
+                <div class="block">
+                    <h2>Languages</h2>
+                    <p class="lang-line">English · Hindi · Telugu</p>
                 </div>
             </div>
         </div>
+
+        <footer>
+            <span>Baddam Vishwa Teja Reddy — Resume</span>
+            <span>Updated December 2026</span>
+        </footer>
     </main>
 </body>
 
 </html>
-

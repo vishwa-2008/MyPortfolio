@@ -278,7 +278,7 @@
       const name = $('#n').value.trim();
       const email = $('#e').value.trim();
       const message = $('#m').value.trim();
-      window.location.href = `mailto:baddamvishwa2008@gmail.com?subject=${encodeURIComponent(
+      window.location.href = `mailto:baddamvishwa445@gmail.com?subject=${encodeURIComponent(
         `Hello from ${name}`
       )}&body=${encodeURIComponent(`${message}\n\n— ${name} (${email})`)}`;
     });
